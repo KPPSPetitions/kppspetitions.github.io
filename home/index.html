@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPPSPetitions — King's Park Primary School Pupil Voice</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <section class="hero-wrapper">
+    <img
+      src="/school.jpg"
+      alt="King's Park Primary School in Dalkeith"
+      class="hero-image"
+      id="hero-school-img"
+    />
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="hero-kicker">Dalkeith, Midlothian • Pupil Voice</span>
+        <h1>Shape the future of King's Park Primary School.</h1>
+        <p>
+          Start a petition, back ideas from other classes, and help bring real improvements to our school day.
+        </p>
+        <button class="btn btn-primary" onclick="document.getElementById('open-create-btn').click()">
+          + Start a Petition
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="info-grid">
+      <div class="info-box">
+        <h2>Why I Made KPPSPetitions</h2>
+        <blockquote class="quote-callout">
+          "Because I want everyone to choose how their own school runs."
+        </blockquote>
+        <p>
+          Pupils spend every day in the classrooms, dining hall, and playground—so our ideas matter. Whether it's better sports gear, new lunchtime clubs, or greener school grounds, this site gives every pupil at King's Park a fair, organized way to speak up and show how many people agree.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h2>About Our School</h2>
+        <p>
+          <strong>King's Park Primary School</strong> sits at <strong>20 Croft Street, Dalkeith, EH22 3BA</strong>, right beside King's Park in Midlothian.
+        </p>
+        <ul>
+          <li><strong>1. Propose an idea:</strong> Pick a topic and explain what you want to change.</li>
+          <li><strong>2. Admin check:</strong> Every petition is reviewed so the site stays safe and respectful.</li>
+          <li><strong>3. Gather signatures:</strong> Pupils sign once with their Name and Class to reach the goal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2>Browse by Topic</h2>
+    </div>
+    <section class="topic-cards">
+      <a href="/sports" class="topic-card"><strong>Sports & PE</strong><span>Equipment & games</span></a>
+      <a href="/curriculum" class="topic-card"><strong>Curriculum</strong><span>Lessons & learning</span></a>
+      <a href="/playground" class="topic-card"><strong>Playground</strong><span>Breaktime & zones</span></a>
+      <a href="/lunches" class="topic-card"><strong>Lunches</strong><span>Canteen & menu</span></a>
+      <a href="/clubs" class="topic-card"><strong>Clubs & Events</strong><span>After-school & trips</span></a>
+      <a href="/eco" class="topic-card"><strong>Eco & Grounds</strong><span>Nature & recycling</span></a>
+    </section>
+
+    <div class="section-header">
+      <h2>Active School Petitions</h2>
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search petitions..." />
+        <select id="sort-select">
+          <option value="top">Most Signatures</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+    <section class="petition-list" id="petition-list">
+      <div class="empty-state">Loading petitions...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script type="module">
+    import { initPetitionFeed } from "/assets/app.js";
+    initPetitionFeed({ topicSlug: null });
+  </script>
+</body>
+</html>
