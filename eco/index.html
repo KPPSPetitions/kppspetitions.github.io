@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco & Grounds Petitions — KPPSPetitions</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1>Eco & Grounds Petitions</h1>
+        <p style="color:var(--muted); font-size:0.95rem;">Ideas for recycling, wildlife, school gardens, and looking after King's Park.</p>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search in Eco & Grounds..." />
+        <select id="sort-select">
+          <option value="top">Most Signatures</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="petition-list" id="petition-list">
+      <div class="empty-state">Loading Eco & Grounds petitions...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script type="module">
+    import { initPetitionFeed } from "/assets/app.js";
+    initPetitionFeed({ topicSlug: "eco" });
+  </script>
+</body>
+</html>
