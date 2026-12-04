@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Moderation — KPPSPetitions</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container">
+    <section id="admin-login-view" style="max-width:420px; margin:2rem auto;">
+      <div class="info-box">
+        <h2>Admin Login</h2>
+        <p style="margin-bottom:1rem;">Sign in to review and approve KPPS petitions. Your session stays remembered on this browser.</p>
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-email">Admin Email</label>
+            <input type="email" id="admin-email" required placeholder="admin@kppspetitions.org" />
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" required />
+          </div>
+          <p id="admin-login-error" style="color:var(--danger); font-size:0.85rem; margin-bottom:0.75rem;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Log In</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin-panel-view" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h1>Petition Moderation</h1>
+          <p style="color:var(--muted); font-size:0.9rem;">Logged in as <strong id="admin-email-label"></strong></p>
+        </div>
+        <button class="btn btn-outline" id="admin-logout-btn">Log Out</button>
+      </div>
+
+      <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Waiting for Approval</h2>
+      <div class="petition-list" id="pending-petitions-list" style="margin-bottom:2.5rem;"></div>
+
+      <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Published Petitions</h2>
+      <div class="petition-list" id="approved-petitions-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script type="module">
+    import { initAdminDebugPage } from "/assets/app.js";
+    initAdminDebugPage();
+  </script>
+</body>
+</html>
